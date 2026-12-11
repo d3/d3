@@ -78,6 +78,13 @@ d3.color("steelblue") // {r: 70, g: 130, b: 180, opacity: 1}
 
 The list of supported [named colors](http://www.w3.org/TR/SVG/types.html#ColorKeywords) is specified by CSS.
 
+When parsing a fully transparent RGB color, the red, green and blue channels are NaN, even if they are specified in the string. To retain the channel values, construct an RGB color directly with numeric arguments to [d3.rgb](#rgb).
+
+```js
+d3.color("rgba(97, 80, 8, 0)") // {r: NaN, g: NaN, b: NaN, opacity: 0}
+d3.rgb(97, 80, 8, 0) // {r: 97, g: 80, b: 8, opacity: 0}
+```
+
 Note: this function may also be used with `instanceof` to test if an object is a color instance. The same is true of color subclasses, allowing you to test whether a color is in a particular color space.
 
 ## *color*.opacity {#color_opacity}
