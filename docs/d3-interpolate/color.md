@@ -19,6 +19,8 @@ d3.interpolateRgb("purple", "orange")
 
 [Examples](https://observablehq.com/@d3/working-with-color) · [Source](https://github.com/d3/d3-interpolate/blob/main/src/rgb.js) · Returns an RGB color space interpolator between the two colors *a* and *b* with a configurable [gamma](#interpolateColor_gamma). If the gamma is not specified, it defaults to 1.0. The colors *a* and *b* need not be in RGB; they will be converted to RGB using [d3.rgb](../d3-color.md#rgb). The return value of the interpolator is an RGB string.
 
+If the interpolated string has zero opacity, parsing it with [d3.color](../d3-color.md#color) returns a color whose red, green and blue channels are NaN.
+
 ## interpolateRgbBasis(*colors*) {#interpolateRgbBasis}
 
 <ColorRamp :color="d3.interpolateRgbBasis(['purple', 'green', 'orange'])" />
