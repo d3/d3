@@ -313,6 +313,17 @@ Date strings must be in ECMAScript’s subset of the [ISO 8601 format](https://e
 
 Automatic type inference is primarily intended to provide safe, predictable behavior in conjunction with [*dsv*.format](#dsv_format) and [*dsv*.formatRows](#dsv_formatRows) for common JavaScript types. If you need different behavior, you should implement your own row accessor function.
 
+Identifier fields should often remain strings. Inference can collapse distinct values such as `"001"` and `"1"` to the same number, and converting a large integer identifier to a JavaScript number can lose precision. To use inference for the other fields, save the identifier before calling *autoType*, which mutates the row in place. For example, parse the text of this [sample identifier CSV](https://spreadsheettoapp.ai/examples/csv-workbook-identifier-handoff.csv):
+
+```js
+const rows = d3.csvParse(text, (row) => {
+  const {ExternalID} = row;
+  d3.autoType(row);
+  row.ExternalID = ExternalID;
+  return row;
+});
+```
+
 For more, see [the d3.autoType notebook](https://observablehq.com/@d3/d3-autotype).
 
 ## Content security policy
