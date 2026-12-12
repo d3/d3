@@ -21,7 +21,7 @@ When asking for help, don’t just post your code and ask people to fix it. Prov
 - What behavior are you currently seeing?
 - Is the current behavior not what you expect?
 
-If you think you’ve found a bug in D3, please file a [GitHub issue](https://github.com/d3/d3/issues). But don’t use an issue to ask for help — you’ll have better luck on the forum or Slack.
+If you think you’ve found a bug in D3, please file a [GitHub issue](https://github.com/d3/d3/issues). But don’t use an issue to ask for help — you’ll have better luck on the forum.
 
 ## Getting involved
 
@@ -31,6 +31,6 @@ We’d love for you to join the community! Here are some ways to participate:
 
 * Upvote 👍 or comment on [GitHub issues](https://github.com/d3/d3/issues). We’d love your input on what to build next. If your desired feature isn’t already there, or if you’ve found a bug, file an issue and tell us about it.
 
-* Answer questions or participate in discussions on the [Observable forum](https://talk.observablehq.com/) and the [Observable community Slack](https://observablehq.com/slack/join). You’ll help others, and might learn something yourself, too.
+* Answer questions or participate in discussions on the [Observable forum](https://talk.observablehq.com/). You’ll help others, and might learn something yourself, too.
 
 Please help us maintain a positive environment for all by adhering to our [code of conduct](https://github.com/observablehq/.github/blob/master/CODE_OF_CONDUCT.md). Thank you!
