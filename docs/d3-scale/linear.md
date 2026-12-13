@@ -88,6 +88,8 @@ const x = d3.scaleLinear().range([0, 960]);
 
 The array must contain two or more elements. Unlike the [domain](#linear_domain), elements in the given array need not be numbers; any value that is supported by the underlying [interpolator](#linear_interpolate) will work, though note that numeric ranges are required for [invert](#linear_invert).
 
+Pass both endpoints in the same array. For example, `range([960], 0)` ignores the second argument and leaves a one-element range, so the scale returns `undefined` even for values inside the domain. Use `range([960, 0])` for a reversed range.
+
 If *range* is not specified, returns a copy of the scale’s current range.
 
 ```js
