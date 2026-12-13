@@ -126,7 +126,7 @@ See also [extent](#extent) and [greatest](#greatest).
 [Source](https://github.com/d3/d3-array/blob/main/src/maxIndex.js) · Like [max](#max), but returns the index of the maximum value rather than the value itself.
 
 ```js
-d3.maxIndex([3, 2, 1, 1, 6, 2, 4]) // 2
+d3.maxIndex([3, 2, 1, 1, 6, 2, 4]) // 4
 ```
 
 This method can find the greatest element according to the given accessor, similar to [greatest](#greatest):
