@@ -20,7 +20,20 @@ d3.selectAll(".orange").transition(t)
     .style("fill", "orange");
 ```
 
-If the specified *transition* is not found on a selected node or its ancestors (such as if the transition [already ended](./control-flow.md#the-life-of-a-transition)), the default timing parameters are used; however, in a future release, this will likely be changed to throw an error. See [#59](https://github.com/d3/d3-transition/issues/59).
+This method throws an error when a selected node and its ancestors have no matching transition, for example if the transition [already ended](./control-flow.md#the-life-of-a-transition).
+
+For elements within a shadow tree, start the shared transition on the shadow root. This lets the elements inherit timing from an ancestor in the same tree.
+
+```js
+const root = d3.select(host.shadowRoot);
+const t = root.transition().duration(750);
+
+root.selectAll(".apple").transition(t)
+    .style("fill", "red");
+
+root.selectAll(".orange").transition(t)
+    .style("fill", "orange");
+```
 
 ## transition(*name*) {#transition}
 
