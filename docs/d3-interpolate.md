@@ -22,7 +22,7 @@ The returned function `i` is an *interpolator*. Given a starting value *a* and a
 You can interpolate more than just numbers. To find the perceptual midpoint between steelblue and brown:
 
 ```js
-d3.interpolateLab("steelblue", "brown")(0.5); // "rgb(142, 92, 109)"
+d3.interpolateLab("steelblue", "brown")(0.5); // "rgb(139, 93, 108)"
 ```
 
 Or, as a color ramp from *t* = 0 to *t* = 1:

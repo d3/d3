@@ -11,7 +11,7 @@ Likewise, to convert a string back to a date, create a [parser](#locale_parse):
 
 ```js
 const parseTime = d3.utcParse("%B %d, %Y");
-parseTime("June 30, 2015"); // 2023-05-31
+parseTime("June 30, 2015"); // 2015-06-30
 ```
 
 You can implement more elaborate conditional time formats, too. For example, here’s a multi-scale time format using [time intervals](./d3-time.md):

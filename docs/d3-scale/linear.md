@@ -276,7 +276,7 @@ An optional *specifier* allows a [custom format](../d3-format.md#locale_format) 
 
 ```js
 const f = d3.tickFormat(-1, 1, 5, "+%");
-f(-0.5); // "-50%"
+f(-0.5); // "−50%"
 ```
 
 If *specifier* uses the format type `s`, the scale will return a [SI-prefix format](../d3-format.md#locale_formatPrefix) based on the larger absolute value of *start* and *stop*. If the *specifier* already specifies a precision, this method is equivalent to [*locale*.format](../d3-format.md#locale_format).
