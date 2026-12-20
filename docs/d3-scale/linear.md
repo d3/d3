@@ -208,6 +208,8 @@ x.ticks(); // [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 
 If *count* is not specified, it defaults to 10. The returned tick values are uniformly spaced, have human-readable values (such as multiples of powers of 10), and are guaranteed to be within the extent of the domain. Ticks are often used to display reference lines, or tick marks, in conjunction with the visualized data. The specified *count* is only a hint; the scale may return more or fewer values depending on the domain. See also d3-array’s [ticks](../d3-array/ticks.md).
 
+With a piecewise scale, distinct tick values can map to the same output position and overlap on an axis. To avoid coincident ticks, choose values that map to distinct positions and pass them to [*axis*.tickValues](../d3-axis.md#axis_tickValues).
+
 ## *linear*.tickFormat(*count*, *specifier*) {#linear_tickFormat}
 
 [Examples](https://observablehq.com/@d3/scale-ticks) · [Source](https://github.com/d3/d3-scale/blob/main/src/tickFormat.js) · Returns a [number format](../d3-format.md) function suitable for displaying a tick value, automatically computing the appropriate precision based on the fixed interval between tick values. The specified *count* should have the same value as the count that is used to generate the [tick values](#linear_ticks).
