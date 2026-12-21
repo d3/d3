@@ -46,6 +46,8 @@ color.invertExtent("green"); // [1, undefined]
 
 This method is useful for interaction, say to determine the value in the domain that corresponds to the pixel location under the mouse. The extent below the lowest threshold is undefined (unbounded), as is the extent above the highest threshold.
 
+If the same value appears more than once in the range, this method returns the extent for its first occurrence. If the value is not in the range, it returns `[undefined, undefined]`.
+
 ## *threshold*.domain(*domain*) {#threshold_domain}
 
 [Examples](https://observablehq.com/@d3/quantile-quantize-and-threshold-scales) · [Source](https://github.com/d3/d3-scale/blob/main/src/threshold.js) · If *domain* is specified, sets the scale’s domain to the specified array of values.
