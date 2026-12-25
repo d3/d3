@@ -104,6 +104,8 @@ See [*linear*.interpolate](#linear_interpolate) for more examples.
 const x = d3.scaleLinear().rangeRound([0, 960]);
 ```
 
+To read the range, call [*linear*.range](#linear_range) without arguments; *rangeRound* is intended as a setter.
+
 This is a convenience method equivalent to:
 
 ```js

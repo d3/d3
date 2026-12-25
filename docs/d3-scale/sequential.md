@@ -66,7 +66,7 @@ const color = d3.scaleSequential(d3.interpolate("red", "blue"));
 
 ## *sequential*.rangeRound(*range*) {#sequential_rangeRound}
 
-See [*linear*.rangeRound](./linear.md#linear_rangeRound). If *range* is specified, implicitly uses [interpolateRound](../d3-interpolate/value.md#interpolateRound) as the interpolator.
+See [*linear*.rangeRound](./linear.md#linear_rangeRound). Sets the range using [interpolateRound](../d3-interpolate/value.md#interpolateRound) as the interpolator. To read the range, use [*sequential*.range](#sequential_range) instead.
 
 ## scaleSequentialLog(*domain*, *range*) {#scaleSequentialLog}
 
