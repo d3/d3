@@ -62,7 +62,7 @@ const color = d3.scaleDiverging(d3.piecewise(["blue", "white", "red"]));
 
 ## *diverging*.rangeRound(*range*) {#diverging_rangeRound}
 
-See [*linear*.range](./linear.md#linear_rangeRound). If *range* is specified, implicitly uses [interpolateRound](../d3-interpolate/value.md#interpolateRound) as the interpolator.
+See [*linear*.rangeRound](./linear.md#linear_rangeRound). Sets the range using [interpolateRound](../d3-interpolate/value.md#interpolateRound) as the interpolator. To read the range, use [*diverging*.range](#diverging_range) instead.
 
 ## scaleDivergingLog(*domain*, *range*) {#scaleDivergingLog}
 
