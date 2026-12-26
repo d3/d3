@@ -23,7 +23,7 @@ d3.tsvFormat([{foo: "1", bar: "2"}]) // "foo\tbar\n1\t2"
 To use a different delimiter, such as “|” for pipe-separated values, use [d3.dsvFormat](#dsvFormat):
 
 ```js
-d3.dsvFormat("|").parse("foo|bar\n1|2")) // [{foo: "1", bar: "2"}, columns: ["foo", "bar"]]
+d3.dsvFormat("|").parse("foo|bar\n1|2") // [{foo: "1", bar: "2"}, columns: ["foo", "bar"]]
 ```
 
 For easy loading of DSV files in a browser, see [d3-fetch](./d3-fetch.md)’s [d3.csv](./d3-fetch.md#csv), [d3.tsv](./d3-fetch.md#tsv) and [d3.dsv](./d3-fetch.md#dsv) methods.
@@ -116,10 +116,16 @@ The resulting JavaScript array is:
 
 If a *row* conversion function is not specified, field values are strings. For safety, there is no automatic conversion to numbers, dates, or other types. In some cases, JavaScript may coerce strings to numbers for you automatically (for example, using the `+` operator), but better is to specify a *row* conversion function. See [d3.autoType](#autoType) for a convenient *row* conversion function that infers and coerces common types like numbers and strings.
 
-If a *row* conversion function is specified, the specified function is invoked for each row, being passed an array representing the current row (`d`), the index (`i`) starting at zero for the first row, and the array of column names. If the returned value is null or undefined, the row is skipped and will be omitted from the array returned by *dsv*.parse; otherwise, the returned value defines the corresponding row object. For example:
+If you specify a *row* conversion function, *dsv*.parseRows calls it with the array of fields (`d`) and the zero-based row index (`i`). The returned value is included in the result unless it is null or undefined, in which case the row is skipped. For example, you can skip a header at index zero and convert the second field to a number.
 
 ```js
-const data = d3.csvParseRows(string, (d, i) => {
+d3.csvParseRows("city,count\nParis,2\nLima,3", (d, i) => i === 0 ? null : [d[0], +d[1]]) // [["Paris", 2], ["Lima", 3]]
+```
+
+For the CSV file above without a header, you can convert each row to an object.
+
+```js
+const data = d3.csvParseRows(string, (d) => {
   return {
     year: new Date(+d[0], 0, 1), // convert first column to Date
     make: d[1],
