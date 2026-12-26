@@ -32,7 +32,7 @@ it("documentation links point to existing internal anchors", async () => {
 // Anchors can be derived from headers, or explicitly written as {#names}.
 function getAnchors(text) {
   const anchors = [""]; // empty string for non-fragment links
-  for (const [, header] of text.matchAll(/^#+ ([*\w][*().,\w\d -]+)\n/gm)) {
+  for (const [, header] of text.matchAll(/^#+ ([*\w][*().,\w\d -]+)\r?\n/gm)) {
     anchors.push(
       header
         .replaceAll(/[^\w\d\s]+/g, " ")
