@@ -54,6 +54,18 @@ The returned root node and each descendant has the following properties:
 
 This method can also be used to test if a node is an `instanceof d3.hierarchy` and to extend the node prototype.
 
+## new d3.Node(*data*) {#Node}
+
+[Source](https://github.com/d3/d3-hierarchy/blob/main/src/hierarchy/index.js) · Constructs a single node with the specified *data*. Unlike [hierarchy](#hierarchy), this constructor does not traverse the children of *data*. For example, given Eve’s family tree above:
+
+```js
+const eve = new d3.Node(data);
+eve.data === data; // true
+eve.children; // undefined
+```
+
+The new node has a null parent and a depth and height of zero.
+
 ## *node*.ancestors() {#node_ancestors}
 
 [Source](https://github.com/d3/d3-hierarchy/blob/main/src/hierarchy/ancestors.js) · Returns the array of ancestors nodes, starting with this node, then followed by each parent up to the root.

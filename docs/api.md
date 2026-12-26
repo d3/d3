@@ -605,6 +605,7 @@ Geographic projections, shapes and math.
 Layout algorithms for visualizing hierarchical data.
 
 * [d3.hierarchy](./d3-hierarchy/hierarchy.md#hierarchy) - constructs a root node from hierarchical data.
+* [new d3.Node](./d3-hierarchy/hierarchy.md#Node) - construct a single node without traversing its children.
 * [*node*.ancestors](./d3-hierarchy/hierarchy.md#node_ancestors) - generate an array of ancestors.
 * [*node*.descendants](./d3-hierarchy/hierarchy.md#node_descendants) - generate an array of descendants.
 * [*node*.leaves](./d3-hierarchy/hierarchy.md#node_leaves) - generate an array of leaves.
