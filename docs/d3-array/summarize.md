@@ -345,6 +345,14 @@ An optional *accessor* function may be specified, which is equivalent to calling
 
 [Examples](https://observablehq.com/@d3/d3-mean-d3-median-and-friends) · [Source](https://github.com/d3/d3-array/blob/main/src/quantile.js) · Similar to *quantile*, but expects the input to be a **sorted** *array* of values. In contrast with *quantile*, the accessor is only called on the elements needed to compute the quantile.
 
+Filter out missing values before sorting. Unlike [quantile](#quantile), quantileSorted uses the full array length to locate the interpolation points. Even a missing value at the end can change the median.
+
+```js
+const values = [1, 3, 5, undefined];
+d3.quantileSorted(values, 0.5); // 4
+d3.quantileSorted(values.filter(Number.isFinite), 0.5); // 3
+```
+
 ## rank(*iterable*, *comparator*) {#rank}
 
 [Examples](https://observablehq.com/@d3/rank) · [Source](https://github.com/d3/d3-array/blob/main/src/rank.js) · Returns an array with the rank of each value in the *iterable*, *i.e.* the zero-based index of the value when the iterable is sorted. Nullish values are sorted to the end and ranked NaN. An optional *comparator* or *accessor* function may be specified; the latter is equivalent to calling [*array*.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) before computing the ranks. If *comparator* is not specified, it defaults to [ascending](./sort.md#ascending). Ties (equivalent values) all get the same rank, defined as the first time the value is found.
