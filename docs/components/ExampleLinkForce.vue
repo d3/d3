@@ -21,7 +21,8 @@ for (let y = 0; y < n; ++y) {
 let simulation;
 
 const drag = d3.drag()
-    .subject(({x, y}) => simulation.find(x - width / 2, y - height / 2, 40))
+    .container(() => container.value)
+    .subject(({x, y}) => simulation.find(x, y, 40))
     .on("start", dragstarted)
     .on("drag", dragged)
     .on("end", dragended);
