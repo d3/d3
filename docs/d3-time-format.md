@@ -87,11 +87,17 @@ d3.isoFormat(new Date()) // "2023-05-31T18:17:36.788Z"
 d3.isoParse("2023-05-31T18:17:36.788Z")
 ```
 
-[Source](https://github.com/d3/d3-time-format/blob/main/src/isoParse.js) · The full [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC time parser. Where available, this method will use the [Date constructor](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Date) to parse strings. If you depend on strict validation of the input format according to ISO 8601, you should construct a [UTC parser function](#utcParse):
+[Source](https://github.com/d3/d3-time-format/blob/main/src/isoParse.js) · The full [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC time parser. Where available, this method will use the [Date constructor](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Date) to parse strings. To accept only strings of the form `YYYY-MM-DDTHH:mm:ss.sssZ`, [parse in UTC](#utcParse) and compare the [formatted result](#isoFormat) with the input:
 
 ```js
-const strictIsoParse = d3.utcParse("%Y-%m-%dT%H:%M:%S.%LZ");
+const parse = d3.utcParse("%Y-%m-%dT%H:%M:%S.%LZ");
+function strictIsoParse(string) {
+  const date = parse(string);
+  return date && d3.isoFormat(date) === string ? date : null;
+}
 ```
+
+The comparison rejects both missing padding and dates that would otherwise roll over. For example, `parse("2023-02-29T00:00:00.000Z")` returns March 1, but `strictIsoParse("2023-02-29T00:00:00.000Z")` returns null.
 
 ## *locale*.format(*specifier*) {#locale_format}
 
@@ -169,7 +175,7 @@ d3.timeParse("%b %d")
 
 [Source](https://github.com/d3/d3-time-format/blob/main/src/locale.js) · Returns a new parser for the given string *specifier*. The specifier string may contain the same directives as [*locale*.format](#locale_format). The `%d` and `%e` directives are considered equivalent for parsing.
 
-The returned function parses a specified *string*, returning the corresponding [date](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date) or null if the string could not be parsed according to this format’s specifier. Parsing is strict: if the specified <i>string</i> does not exactly match the associated specifier, this method returns null. For example, if the associated specifier is `%Y-%m-%dT%H:%M:%SZ`, then the string `"2011-07-01T19:15:28Z"` will be parsed as expected, but `"2011-07-01T19:15:28"`, `"2011-07-01 19:15:28"` and `"2011-07-01"` will return null. (Note that the literal `Z` here is different from the time zone offset directive `%Z`.) If a more flexible parser is desired, try multiple formats sequentially until one returns non-null.
+The returned function parses a specified *string*, returning the corresponding [date](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Date) or null if the string could not be parsed according to this format’s specifier. The parser must consume the entire string, but numeric fields may accept fewer digits than their formatted width, and out-of-range values may roll over (see [isoParse](#isoParse)). For example, if the associated specifier is `%Y-%m-%dT%H:%M:%SZ`, then the string `"2011-07-01T19:15:28Z"` will be parsed as expected, but `"2011-07-01T19:15:28"`, `"2011-07-01 19:15:28"` and `"2011-07-01"` will return null. (Note that the literal `Z` here is different from the time zone offset directive `%Z`.) If a more flexible parser is desired, try multiple formats sequentially until one returns non-null.
 
 ## *locale*.utcFormat(*specifier*) {#locale_utcFormat}
 

@@ -47,7 +47,7 @@ const area = d3.areaRadial().radius((d) => r(d.temperature));
 [Source](https://github.com/d3/d3-shape/blob/main/src/areaRadial.js) · Equivalent to [*area*.y0](./area.md#area_y0), except the accessor returns the radius: the distance from the origin.
 
 ```js
-const area = d3.areaRadial().radius((d) => r(d.low));
+const area = d3.areaRadial().innerRadius((d) => r(d.low));
 ```
 
 ## *areaRadial*.outerRadius(*radius*) {#areaRadial_outerRadius}
@@ -55,7 +55,7 @@ const area = d3.areaRadial().radius((d) => r(d.low));
 [Source](https://github.com/d3/d3-shape/blob/main/src/areaRadial.js) · Equivalent to [*area*.y1](./area.md#area_y1), except the accessor returns the radius: the distance from the origin.
 
 ```js
-const area = d3.areaRadial().radius((d) => r(d.high));
+const area = d3.areaRadial().outerRadius((d) => r(d.high));
 ```
 
 ## *areaRadial*.defined(*defined*) {#areaRadial_defined}
