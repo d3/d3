@@ -130,7 +130,7 @@ function y(d) {
 
 ```js
 const context = canvas.getContext("2d");
-const link = d3.link().context(context);
+const link = d3.linkHorizontal().context(context);
 ```
 
 If *context* is not specified, returns the current context.
@@ -146,7 +146,7 @@ The context defaults to null. If the context is not null, then the [generated li
 [Source](https://github.com/d3/d3-shape/blob/main/src/link.js) · If *digits* is specified, sets the maximum number of digits after the decimal separator and returns this link generator.
 
 ```js
-const link = d3.link().digits(3);
+const link = d3.linkHorizontal().digits(3);
 ```
 
 If *digits* is not specified, returns the current maximum fraction digits, which defaults to 3.
